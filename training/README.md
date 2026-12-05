@@ -18,7 +18,7 @@ Meta's omnilingual-asr, which holds the fairseq2 training and evaluation code:
 
 | | |
 |---|---|
-| Base model | `omniASR_CTC_300M_v2` (325M parameters: wav2vec 2.0 encoder + CTC head) |
+| Base model | `omniASR_CTC_300M_v2` (326M parameters: wav2vec 2.0 encoder + CTC head) |
 | Tokenizer | `omniASR_tokenizer_written_v2` (character level) |
 | Fine-tuning | All weights, 10,000 updates (~13.6 epochs over the 80 h training split) |
 | Batching | Up to 1,000,000 audio samples (~62 s) per batch, 8 batches per update (~23 clips per update) |
