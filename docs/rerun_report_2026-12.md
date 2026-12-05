@@ -141,8 +141,11 @@ About **US$33** of AWS credits, at SageMaker on-demand training prices in us-eas
 
 - **Results summary:** in the fork's [`scripts/rerun/README.md`](https://github.com/cykyy/omnilingual-asr/blob/rayth1/scripts/rerun/README.md#results-of-the-december-2026-re-run),
   and on the [Hugging Face model card](https://huggingface.co/cykyy/bn-regional-asr-300m).
-- **Logs, metrics, transcripts and trained checkpoints** (1.2 GB each) of all four runs are kept
-  in the team's private AWS storage. Ask Rayhan for access.
+- **Logs, metrics and transcripts** of all runs are kept privately by the team (about 18 MB).
+  Ask Rayhan for a copy.
+- **The four re-run checkpoints were not kept.** They were deleted after evaluation; their test
+  scores and SHA-256 hashes are recorded above. The released thesis model remains on
+  [Hugging Face](https://huggingface.co/cykyy/bn-regional-asr-300m).
 
 ## Not covered by this re-run
 
