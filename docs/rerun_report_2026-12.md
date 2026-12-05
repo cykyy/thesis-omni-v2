@@ -5,10 +5,10 @@
 
 ## Summary
 
-- The thesis result **reproduces**. Four new training runs with the thesis settings reached a test
+- The thesis result **reproduces within about half a point**. Four new training runs with the thesis settings reached a test
   WER of **73.44 ± 0.13%** (UER 35.56 ± 0.03%), against 72.97% (UER 35.44%) for the thesis model.
 - The thesis model is about **half a point better than a typical run** (0.47 points). Even the
-  same seed as the thesis (seed 2) gave 73.46%, because GPU training is not bit-for-bit repeatable.
+  same seed as the thesis (seed 2) gave 73.46%, because of run-to-run variation (data order, GPU arithmetic and hardware all differ between runs).
 - Re-evaluating the **released Hugging Face model** on the full test set gives **72.97%** again,
   and the zero-shot base model gives 97.95% (thesis: 97.93%). The evaluation setup matches.
 - Training takes about **6.7 hours on an NVIDIA L4**, close to the thesis's ~6.4 hours, and
@@ -17,8 +17,8 @@
 ## Why we re-ran it
 
 The original training server is no longer available, so some details could not be checked: the
-training time, the exact epoch count, and the checkpoint hash. Reviewers also ask whether a
-result holds across more than one training run. Repeating the training answers both.
+training time and the checkpoint hash. A result is also more convincing when it holds across more
+than one training run. Repeating the training answers both.
 
 ## Setup
 
@@ -27,7 +27,7 @@ result holds across more than one training run. Repeating the training answers b
 | Where | AWS SageMaker training jobs, region us-east-1, one GPU per job |
 | GPUs | NVIDIA L4 (24 GB), A10G (24 GB), L40S (48 GB); driver 595.112.07 |
 | Software | Python 3.12.10, fairseq2 0.6, PyTorch 2.8.0 (CUDA 12.8 build), NumPy 1.26.4, pyarrow 20.0.0, omnilingual-asr 0.2.0 |
-| Code | Fork commit `6157bc4`, plus three small script fixes applied inside the job (later committed as `241dffb`, see below) |
+| Code | Fork commit `6157bc4`, plus two small script fixes applied inside the job; these and a third fix were committed afterwards as `241dffb` (see below) |
 | Data | RegSpeech12 from Kaggle, prepared by the script: 17,049 train, 2,132 valid, 2,132 test clips |
 | Training config | `workflows/recipes/wav2vec2/asr/configs/regspeech12-80hr.yaml`, **unchanged** from the thesis |
 | Seeds | 2 (the thesis seed), 3, 4, 5, set through `common.seed` and `dataset.asr_task_config.seed` |
@@ -50,7 +50,8 @@ Differences of 0.02 points are the expected effect of different GPU hardware on 
 
 ## Training results
 
-All runs: 10,000 steps, 13.6 epochs (231,881 clips seen), peak GPU memory 9.3 GiB.
+All runs: 10,000 steps, 13.6 epochs (231,881–231,916 clips seen), peak active GPU memory 9.3 GiB
+(peak reserved up to 15.4 GiB).
 
 | Seed | GPU | Test WER | Test UER | Test CTC loss | Training time |
 |---|---|---:|---:|---:|---:|
@@ -87,20 +88,24 @@ Measured on the validation split every 1,000 steps.
 | 9,000 | 74.10 | 73.98 | 74.24 | 74.14 |
 | 10,000 | 74.13 | 74.08 | 74.38 | 74.05 |
 
-All four runs follow the same path and flatten out after about 9,000 steps, so 10,000 steps is
-close to where this schedule stops improving.
+All four runs follow a similar path and flatten out after about 9,000 steps, so 10,000 steps is
+close to where this schedule stops improving. Whether training longer with a different schedule
+would help is not tested here.
 
 ## What this means
 
-1. **The result is reproducible.** Fine-tuning moves the model from about 98% to about 73.4% WER
-   every time, on three different GPU types.
+1. **The result reproduces within about half a point.** Fine-tuning moves the model from about
+   98% to about 73.4% WER every time, on three different GPU types. The thesis model's 72.97% is
+   below all four re-runs (73.25–73.54%).
 2. **Run-to-run spread is small:** 0.29 points between the best and worst run (SD 0.13). A
    difference smaller than about half a point between two single runs should not be read as a
    real improvement.
-3. **The thesis model was a slightly favourable run.** For the paper we suggest reporting both:
+3. **The thesis model scored better than any re-run.** This may be a favourable run, or partly
+   due to differences between the thesis machine and these machines; four runs cannot separate
+   the two. For the paper we suggest reporting both:
    the released model scores 72.97%, and four independent re-runs give 73.44 ± 0.13%.
-4. **Character error matches closely** (35.56% vs 35.44%), so the gap is mostly in whole-word
-   accuracy, not in how well the model learns the characters.
+4. **Character error is also slightly higher in the re-runs** (35.56% vs 35.44%), so the gap
+   shows in both words and characters.
 
 ## Problems found and fixed
 
@@ -111,7 +116,7 @@ fixed in the repositories.
 |---|---|---|
 | `rerun.sh` checked KenLM with `lmplz --help`, which exits with an error code | The setup step failed | Check that the KenLM binaries exist (fork `241dffb`) |
 | `rerun.sh` put the seed overrides after `--config-file`; `--config` takes several values and swallowed the output folder | Any seed other than 2 failed to start | Overrides now come first (fork `241dffb`) |
-| `calculate_epochs.py` crashed printing the summary when no training manifest was given | The last step failed and AWS marked every job "Failed", after all results were saved | Prints "unknown" instead; `rerun.sh` now passes the manifest (fork `241dffb`, this repo `5567574`) |
+| `calculate_epochs.py` crashed printing the summary when no training manifest was given | The last step failed in every training job (fixed only after the runs), so AWS marked them "Failed", after all results were saved | Prints "unknown" instead; `rerun.sh` now passes the manifest (fork `241dffb`, this repo `5567574`) |
 
 Problems specific to the AWS environment were handled in the job's start-up script and do not
 affect the repositories: the machine's `/tmp` was not writable for `apt`, and the container's
