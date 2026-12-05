@@ -76,6 +76,23 @@ Full settings and commands to reproduce: [`training/`](training/).
 Re-scored after the thesis while ignoring punctuation (every punctuation mark replaced by a
 space), the fine-tuned WER is 68.01%. Logs: [`results/300m_ctc/metrics/`](results/300m_ctc/metrics/).
 
+### Re-run check (December 2026)
+
+After the thesis, the training was repeated four times with the same settings on rented GPUs.
+
+| Seed | GPU | Test WER | Test UER | Training time |
+|---|---|---:|---:|---:|
+| 2 (thesis seed) | NVIDIA L4 | 73.46% | 35.55% | 6 h 43 min |
+| 3 | NVIDIA L4 | 73.25% | 35.59% | 6 h 42 min |
+| 4 | NVIDIA A10G | 73.51% | 35.59% | 5 h 38 min |
+| 5 | NVIDIA L40S | 73.54% | 35.52% | 2 h 21 min |
+| **Mean ± SD** | | **73.44 ± 0.13%** | **35.56 ± 0.03%** | |
+
+The result reproduces: the thesis model (72.97%) is about half a point better than a typical
+run, because GPU training is not bit-for-bit repeatable. The thesis model itself scores 72.97%
+again when re-evaluated on the full test set. Details, checkpoint hashes and logs:
+[re-run results](https://github.com/cykyy/omnilingual-asr/blob/rayth1/scripts/rerun/README.md#results-of-the-december-2026-re-run).
+
 ### Per dialect
 
 | Dialect | Test clips | Zero-shot WER | Fine-tuned WER | Fine-tuned CER |
@@ -116,7 +133,8 @@ and both model outputs: [`results/300m_ctc/test_transcripts.tsv`](results/300m_c
 
 - Greedy decoding without a language model limits word-level accuracy.
 - One model for all 12 dialects, trained on 80 hours; some dialects have little data.
-- One training run, without repeated seeds or confidence intervals.
+- The thesis model comes from one training run; four later re-runs averaged 73.44 ± 0.13% WER
+  (see above). Per-dialect confidence intervals are not yet computed.
 - Tested only on RegSpeech12; other recording conditions are untested.
 
 ## Follow-up work (in progress)
