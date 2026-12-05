@@ -88,8 +88,8 @@ After the thesis, the training was repeated four times with the same settings on
 | 5 | NVIDIA L40S | 73.54% | 35.52% | 2 h 21 min |
 | **Mean ± SD** | | **73.44 ± 0.13%** | **35.56 ± 0.03%** | |
 
-The result reproduces: the thesis model (72.97%) is about half a point better than a typical
-run, because GPU training is not bit-for-bit repeatable. The thesis model itself scores 72.97%
+The result reproduces within about half a point: the thesis model (72.97%) is about half a
+point better than a typical run, because of run-to-run variation (data order, GPU arithmetic and hardware all differ between runs). The thesis model itself scores 72.97%
 again when re-evaluated on the full test set. Details, checkpoint hashes and logs:
 [re-run results](https://github.com/cykyy/omnilingual-asr/blob/rayth1/scripts/rerun/README.md#results-of-the-december-2026-re-run).
 
