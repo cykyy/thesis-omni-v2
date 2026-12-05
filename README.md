@@ -52,7 +52,7 @@ unbalanced: Sylhet has 762 clips (36%), Noakhali only 28.
 
 ## Method
 
-- **Model:** `omniASR_CTC_300M_v2`, a 325M-parameter wav2vec 2.0 encoder with a CTC output
+- **Model:** `omniASR_CTC_300M_v2`, a 326M-parameter wav2vec 2.0 encoder with a CTC output
   layer over characters, pre-trained by Meta and supporting 1,600+ languages.
 - **Fine-tuning:** all weights, 10,000 updates (~13.6 epochs) with AdamW (peak learning rate
   5e-5, tri-stage schedule) in bfloat16, on one 16 GB GPU in about 6.4 hours. Built on Meta's
