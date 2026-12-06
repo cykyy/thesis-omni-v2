@@ -24,7 +24,7 @@ adaptation (zero-shot), then fine-tuned it on 80 hours of dialect speech from
 Fine-tuning cut the word error rate on the test set from **97.93% to 72.97%** and the
 character-level error rate from **81.74% to 35.44%**, with gains in every one of the 12
 dialects. The much larger character-level gain shows the model learned to hear dialect speech;
-we attribute much of the remaining word error to dialect spelling variation and the absence of
+much of the remaining word error is likely due to dialect spelling variation and the absence of
 a language model.
 
 ## Research questions
