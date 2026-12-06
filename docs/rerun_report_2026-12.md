@@ -46,7 +46,7 @@ the thesis.
 | `omniASR_CTC_300M_v2`, zero-shot | 97.93% | 97.95% | 81.74% | 81.74% |
 | Released model ([`cykyy/bn-regional-asr-300m`](https://huggingface.co/cykyy/bn-regional-asr-300m)) | 72.97% | 72.97% | 35.44% | 35.46% |
 
-Differences of 0.02 points are the expected effect of different GPU hardware on the same weights.
+Differences of 0.02 points are likely due to small numerical differences between machines running the same weights.
 
 ## Training results
 
