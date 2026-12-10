@@ -27,7 +27,7 @@ than one training run. Repeating the training answers both.
 | Where | AWS SageMaker training jobs, region us-east-1, one GPU per job |
 | GPUs | NVIDIA L4 (24 GB), A10G (24 GB), L40S (48 GB); driver 595.112.07 |
 | Software | Python 3.12.10, fairseq2 0.6, PyTorch 2.8.0 (CUDA 12.8 build), NumPy 1.26.4, pyarrow 20.0.0, omnilingual-asr 0.2.0 |
-| Code | Fork commit `6157bc4`, plus two small script fixes applied inside the job; these and a third fix were committed afterwards as `241dffb` (see below) |
+| Code | Fork commit `31b90fb`, plus two small script fixes applied inside the job; these and a third fix were committed afterwards as `858fe30` (see below) |
 | Data | RegSpeech12 from Kaggle, prepared by the script: 17,049 train, 2,132 valid, 2,132 test clips |
 | Training config | `workflows/recipes/wav2vec2/asr/configs/regspeech12-80hr.yaml`, **unchanged** from the thesis |
 | Seeds | 2 (the thesis seed), 3, 4, 5, set through `common.seed` and `dataset.asr_task_config.seed` |
@@ -114,9 +114,9 @@ fixed in the repositories.
 
 | Problem | Effect | Fix |
 |---|---|---|
-| `rerun.sh` checked KenLM with `lmplz --help`, which exits with an error code | The setup step failed | Check that the KenLM binaries exist (fork `241dffb`) |
-| `rerun.sh` put the seed overrides after `--config-file`; `--config` takes several values and swallowed the output folder | Any seed other than 2 failed to start | Overrides now come first (fork `241dffb`) |
-| `calculate_epochs.py` crashed printing the summary when no training manifest was given | The last step failed in every training job (fixed only after the runs), so AWS marked them "Failed", after all results were saved | Prints "unknown" instead; `rerun.sh` now passes the manifest (fork `241dffb`, this repo `5567574`) |
+| `rerun.sh` checked KenLM with `lmplz --help`, which exits with an error code | The setup step failed | Check that the KenLM binaries exist (fork `858fe30`) |
+| `rerun.sh` put the seed overrides after `--config-file`; `--config` takes several values and swallowed the output folder | Any seed other than 2 failed to start | Overrides now come first (fork `858fe30`) |
+| `calculate_epochs.py` crashed printing the summary when no training manifest was given | The last step failed in every training job (fixed only after the runs), so AWS marked them "Failed", after all results were saved | Prints "unknown" instead; `rerun.sh` now passes the manifest (fork `858fe30`, this repo `5567574`) |
 
 Problems specific to the AWS environment were handled in the job's start-up script and do not
 affect the repositories: the machine's `/tmp` was not writable for `apt`, and the container's
